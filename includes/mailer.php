@@ -137,11 +137,20 @@ function sendViaSmtp(array $cfg, string $toEmail, string $toName, string $subjec
     }
 }
 
+function loadMailConfig(): array {
+    $localFile = __DIR__ . '/../mail_config.php';
+    if (is_file($localFile)) {
+        return require $localFile;
+    }
+    $exampleFile = __DIR__ . '/../mail_config.example.php';
+    if (is_file($exampleFile)) {
+        return require $exampleFile;
+    }
+    return ['enabled' => false];
+}
+
 function sendVerificationEmail(string $toEmail, string $fullName, string $code, string $verifyUrl): array {
-    $configPath = __DIR__ . '/../mail_config.php';
-    $cfg = is_file($configPath)
-        ? require $configPath
-        : (is_file(__DIR__ . '/../mail_config.example.php') ? require __DIR__ . '/../mail_config.example.php' : ['enabled' => false]);
+    $cfg = loadMailConfig();
     $subject = 'Tu código de verificación (' . $code . ') — Limpia';
     $safeName = htmlspecialchars($fullName ?: 'usuario', ENT_QUOTES, 'UTF-8');
     $safeUrl  = htmlspecialchars($verifyUrl, ENT_QUOTES, 'UTF-8');

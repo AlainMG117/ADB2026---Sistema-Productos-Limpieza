@@ -1,8 +1,12 @@
-# Credenciales locales (no subir a GitHub)
+# Credenciales locales SMTP (nunca subir contraseñas a GitHub)
 mail_config.php
 
-# Correos de prueba locales
+# Correos de prueba generados localmente
 storage/emails/
-*.log
+
+# Archivos temporales del sistema operativo y editores
 .DS_Store
 Thumbs.db
+*.log
+.vscode/
+.idea/

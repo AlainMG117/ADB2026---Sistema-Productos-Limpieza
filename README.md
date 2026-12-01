@@ -1,22 +1,31 @@
-# Limpia — Sistema de Productos de Limpieza (PHP + MySQL)
+# Limpia — Sistema de Productos de Limpieza (POS e Inventario)
 
-Aplicación web minimalista para gestionar inventario, punto de venta (POS) e historial de ventas en pesos mexicanos (**MXN**), con cuentas independientes por correo electrónico y verificación real vía SMTP.
+Aplicación web minimalista en **PHP + MySQL + Tailwind CSS** para la gestión de una tienda de productos de limpieza en pesos mexicanos (**MXN**), con cuentas independientes por correo electrónico y verificación real por SMTP.
 
-## Características
-- **Autenticación por correo y contraseña** con validación de dominio DNS y código de verificación de 6 dígitos.
-- **Inventarios independientes por cuenta**: cada usuario administra sus propios productos, stock y ventas.
-- **Punto de Venta (POS)** con catálogo visual, buscador, filtros por categoría, métodos de pago, cálculo de cambio y ticket imprimible.
-- **Panel de Resumen** con métricas diarias, mensuales, valor de inventario y alertas de stock bajo.
-- **Historial de ventas** con filtros por fecha, cliente, método de pago y exportación a CSV.
-- **Base de datos automática**: al abrir el proyecto con MySQL activo se crea `limpieza_db` y sus tablas automáticamente.
+## Características principales
 
-## Instalación en XAMPP
-1. Copia la carpeta del proyecto dentro de `C:\xampp\htdocs\limpieza`.
-2. Inicia **Apache** y **MySQL** en XAMPP Control Panel.
-3. Abre `http://localhost/limpieza/`.
-   - Cuenta demo inicial: `admin@limpia.local` / `admin123`.
+- **Autenticación por correo y verificación real**:
+  - Registro con validación de dominio DNS (`MX`/`A`) y código de verificación de 6 dígitos + enlace de confirmación.
+  - Envío real de correos mediante cliente **SMTP TLS/SSL** integrado (compatible con Gmail usando Contraseña de aplicación) o modo local de prueba para XAMPP.
+- **Inventarios independientes por cuenta**:
+  - Cada usuario registrado administra su propio inventario, ventas, métricas e historial sin mezclarse con otras cuentas.
+- **Punto de Venta (POS)**:
+  - Catálogo visual con buscador, filtros por categoría, carrito interactivo, métodos de pago (`Efectivo`, `Tarjeta`, `Transferencia`), cálculo automático de cambio y ticket imprimible.
+- **Resumen y métricas**:
+  - Ventas del día, ingresos del mes, valor de inventario, alertas de stock bajo, últimas ventas y productos más vendidos.
+- **Historial y exportación**:
+  - Filtros por ticket, cliente, rango de fechas y método de pago, con descarga en **CSV**.
+- **Auto-configuración de base de datos**:
+  - Al abrir la aplicación por primera vez se crean automáticamente la base `limpieza_db`, las tablas y la cuenta demo (`admin@limpia.local` / `admin123`).
 
-## Configurar envío real de correos (Gmail SMTP)
-1. Copia `mail_config.example.php` como `mail_config.php` (ignorado por Git para proteger tus credenciales).
-2. Activa la verificación en 2 pasos en tu cuenta de Google y crea una **Contraseña de aplicación**.
-3. En `mail_config.php`, establece `'enabled' => true` y completa `username`, `password` y `from_email`.
+## Instalación local con XAMPP
+
+1. Clona o copia este repositorio dentro de `C:\xampp\htdocs\limpieza`.
+2. Inicia **Apache** y **MySQL** desde el Panel de Control de XAMPP.
+3. (Opcional, para correos reales) Copia `mail_config.example.php` como `mail_config.php`, activa `'enabled' => true` y coloca tu correo de Gmail junto con tu Contraseña de aplicación.
+4. Abre `http://localhost/limpieza/` en tu navegador.
+
+## Seguridad
+
+- `mail_config.php` está excluido en `.gitignore` para evitar subir contraseñas SMTP al repositorio.
+- Contraseñas cifradas con `password_hash()` y formularios protegidos con tokens CSRF.
