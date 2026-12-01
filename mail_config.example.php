@@ -2,11 +2,10 @@
 /**
  * Plantilla de configuración SMTP para envío real de correos de verificación.
  *
- * Pasos para activar el envío real (ejemplo con Gmail):
- * 1. Copia este archivo como "mail_config.php" en la raíz del proyecto.
- * 2. Activa la verificación en 2 pasos en tu cuenta de Google.
- * 3. Crea una "Contraseña de aplicación" en https://myaccount.google.com/apppasswords.
- * 4. Cambia 'enabled' => true y coloca tu correo y contraseña de aplicación.
+ * Copia este archivo como "mail_config.php" y completa tus datos:
+ * 1. Activa la verificación en 2 pasos en tu cuenta de Google.
+ * 2. Crea una "Contraseña de aplicación" en myaccount.google.com/apppasswords.
+ * 3. Cambia 'enabled' => true y completa 'username', 'password' y 'from_email'.
  */
 return [
     'enabled'    => false,
