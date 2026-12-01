@@ -40,7 +40,7 @@ $stmtSales = $pdo->prepare($sql);
 $stmtSales->execute($params);
 $sales = $stmtSales->fetchAll();
 
-// Exportar CSV si se solicita
+// Exportar CSV si se solicita exporta tus ventas 
 if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="ventas_limpia_' . date('Y-m-d') . '.csv"');
@@ -53,14 +53,14 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
             date('Y-m-d H:i', strtotime($s['created_at'])),
             $s['customer_name'] ?: 'Público general',
             $s['payment_method'],
-            number_format((float)$s['total_amount'], 2, '.', ''),
+            number_format((float) $s['total_amount'], 2, '.', ''),
         ]);
     }
     fclose($out);
     exit;
 }
 
-$totalRevenue = array_reduce($sales, fn($acc, $s) => $acc + (float)$s['total_amount'], 0.0);
+$totalRevenue = array_reduce($sales, fn($acc, $s) => $acc + (float) $s['total_amount'], 0.0);
 $salesCount = count($sales);
 $avgTicket = $salesCount > 0 ? $totalRevenue / $salesCount : 0.0;
 
@@ -70,30 +70,33 @@ renderHeader('Historial de Ventas', 'historial');
 <div class="flex flex-wrap items-end justify-between gap-4">
     <div>
         <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Mi historial de ventas</h1>
-        <p class="text-sm text-slate-500 mt-0.5">Consulta tus tickets anteriores, filtra por fecha o exporta en pesos (MXN).</p>
+        <p class="text-sm text-slate-500 mt-0.5">Consulta tus tickets anteriores, filtra por fecha o exporta en pesos
+            (MXN).</p>
     </div>
     <a href="historial.php?<?= e(http_build_query(array_merge($_GET, ['export' => 'csv']))) ?>"
-       class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl transition">
+        class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
         </svg>
         <span>Exportar CSV</span>
     </a>
 </div>
 
 <!-- Filtros -->
-<form method="GET" action="historial.php" class="bg-white border border-slate-200/80 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+<form method="GET" action="historial.php"
+    class="bg-white border border-slate-200/80 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
     <input type="text" name="q" value="<?= e($q) ?>" placeholder="# Ticket o cliente..."
-           class="px-3 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-sm focus:outline-none focus:bg-white focus:border-teal-600">
+        class="px-3 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-sm focus:outline-none focus:bg-white focus:border-teal-600">
 
     <input type="date" name="from" value="<?= e($from) ?>" title="Desde"
-           class="px-3 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:bg-white focus:border-teal-600">
+        class="px-3 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:bg-white focus:border-teal-600">
 
     <input type="date" name="to" value="<?= e($to) ?>" title="Hasta"
-           class="px-3 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:bg-white focus:border-teal-600">
+        class="px-3 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:bg-white focus:border-teal-600">
 
     <select name="method"
-            class="px-3 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:bg-white focus:border-teal-600">
+        class="px-3 py-2 bg-slate-50/70 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:bg-white focus:border-teal-600">
         <option value="">Todos los pagos</option>
         <option value="Efectivo" <?= $method === 'Efectivo' ? 'selected' : '' ?>>Efectivo</option>
         <option value="Tarjeta" <?= $method === 'Tarjeta' ? 'selected' : '' ?>>Tarjeta</option>
@@ -101,7 +104,8 @@ renderHeader('Historial de Ventas', 'historial');
     </select>
 
     <div class="flex items-center gap-2">
-        <button type="submit" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white text-sm font-medium py-2 px-3 rounded-xl transition">
+        <button type="submit"
+            class="flex-1 bg-teal-700 hover:bg-teal-800 text-white text-sm font-medium py-2 px-3 rounded-xl transition">
             Filtrar
         </button>
         <?php if ($q !== '' || $from !== '' || $to !== '' || $method !== ''): ?>
@@ -163,21 +167,22 @@ renderHeader('Historial de Ventas', 'historial');
                         $items = $stmtItems->fetchAll();
                         ?>
                         <tr class="hover:bg-slate-50/70 transition align-top">
-                            <td class="px-5 py-4 font-semibold text-slate-900 whitespace-nowrap">#<?= (int)$s['id'] ?></td>
+                            <td class="px-5 py-4 font-semibold text-slate-900 whitespace-nowrap">#<?= (int) $s['id'] ?></td>
                             <td class="px-4 py-4 text-xs text-slate-500 whitespace-nowrap">
                                 <?= date('d/m/Y', strtotime($s['created_at'])) ?><br>
                                 <span class="text-slate-400"><?= date('h:i A', strtotime($s['created_at'])) ?></span>
                             </td>
                             <td class="px-4 py-4">
-                                <div class="text-sm font-medium text-slate-800"><?= e($s['customer_name'] ?: 'Público general') ?></div>
+                                <div class="text-sm font-medium text-slate-800">
+                                    <?= e($s['customer_name'] ?: 'Público general') ?></div>
                             </td>
                             <td class="px-4 py-4">
                                 <ul class="text-xs space-y-1 text-slate-600">
                                     <?php foreach ($items as $item): ?>
                                         <li>
-                                            <span class="font-medium text-slate-900"><?= (int)$item['quantity'] ?>×</span>
+                                            <span class="font-medium text-slate-900"><?= (int) $item['quantity'] ?>×</span>
                                             <?= e($item['name']) ?>
-                                            <span class="text-slate-400">(<?= formatPesos((float)$item['unit_price']) ?>)</span>
+                                            <span class="text-slate-400">(<?= formatPesos((float) $item['unit_price']) ?>)</span>
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>
@@ -188,7 +193,7 @@ renderHeader('Historial de Ventas', 'historial');
                                 </span>
                             </td>
                             <td class="px-5 py-4 text-right font-semibold text-slate-900 whitespace-nowrap">
-                                <?= formatPesos((float)$s['total_amount']) ?>
+                                <?= formatPesos((float) $s['total_amount']) ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>
