@@ -138,8 +138,7 @@ function sendViaSmtp(array $cfg, string $toEmail, string $toName, string $subjec
 }
 
 function sendVerificationEmail(string $toEmail, string $fullName, string $code, string $verifyUrl): array {
-    $configPath = __DIR__ . '/../mail_config.php';
-    $cfg = is_file($configPath) ? require $configPath : require __DIR__ . '/../mail_config.example.php';
+    $cfg = require __DIR__ . '/../mail_config.php';
     $subject = 'Tu código de verificación (' . $code . ') — Limpia';
     $safeName = htmlspecialchars($fullName ?: 'usuario', ENT_QUOTES, 'UTF-8');
     $safeUrl  = htmlspecialchars($verifyUrl, ENT_QUOTES, 'UTF-8');
