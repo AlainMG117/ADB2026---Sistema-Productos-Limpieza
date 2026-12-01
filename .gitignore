@@ -1,0 +1,8 @@
+# Credenciales locales (no subir a GitHub)
+mail_config.php
+
+# Correos de prueba locales
+storage/emails/
+*.log
+.DS_Store
+Thumbs.db
